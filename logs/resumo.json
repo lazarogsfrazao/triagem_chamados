@@ -1,0 +1,26 @@
+{
+  "executado_em": "2026-12-25T19:51:16",
+  "arquivo_entrada": "C:\\Users\\lazar\\.copilot\\chats\\846a1367-eb91-43be-9ae9-f6aa9113b29f\\data\\raw_chamados.csv",
+  "total_lidos": 7,
+  "total_processados": 6,
+  "total_quarentena": 1,
+  "por_categoria": {
+    "Acesso": 3,
+    "Infraestrutura": 2,
+    "Solicitação": 1
+  },
+  "por_prioridade": {
+    "Alta": 3,
+    "Média": 2,
+    "Baixa": 1
+  },
+  "por_status_triagem": {
+    "Atenção": 5,
+    "Em atendimento": 1
+  },
+  "arquivos": {
+    "tratado": "C:\\Users\\lazar\\.copilot\\chats\\846a1367-eb91-43be-9ae9-f6aa9113b29f\\data\\tratado.csv",
+    "quarentena": "C:\\Users\\lazar\\.copilot\\chats\\846a1367-eb91-43be-9ae9-f6aa9113b29f\\logs\\quarentena.csv",
+    "excel": "C:\\Users\\lazar\\.copilot\\chats\\846a1367-eb91-43be-9ae9-f6aa9113b29f\\portfolio_triagem_chamados.xlsx"
+  }
+}

@@ -1,0 +1,8 @@
+id,titulo,descricao,categoria,prioridade,status,responsavel,abertura,fechamento
+CH-1001,Erro ao acessar o sistema,Solicitação de acesso bloqueada apos troca de senha,Acesso,Alta,Em andamento,Mariana,2026-12-20 09:15:00,
+CH-1002,VPN desconectada,Usuário sem acesso remoto por falha na VPN,Acesso,Alta,Em andamento,Rafael,2026-12-19 14:30:00,
+CH-1003,Servidor lento,Ambiente apresenta lentidão ao abrir aplicações,Infraestrutura,Média,Em análise,João,2026-12-21 10:00:00,
+CH-1004,Instalação do leitor,Solicitação de instalação de leitor de código em estação,Solicitação,Baixa,Novo,Mariana,2026-12-24 16:45:00,
+CH-1005,Erro de impressão,Impressora não responde em um setor,Incidente,Média,Em andamento,Rafael,2026-12-22 08:20:00,
+CH-1006,Usuário sem login,Conta não consegue autenticar no portal,Acesso,Alta,Novo,João,2026-12-18 11:10:00,
+,Falha sem identificação,Chamado criado sem número,,Média,Novo,,2026-12-24 18:00:00,
