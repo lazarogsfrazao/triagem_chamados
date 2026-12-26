@@ -36,6 +36,14 @@ def normalize(value: object) -> str:
     return str(value).strip()
 
 
+def portable_path(path: Path) -> str:
+    base = Path(__file__).resolve().parent
+    try:
+        return path.resolve().relative_to(base).as_posix()
+    except ValueError:
+        return path.name
+
+
 def normalize_columns(rows: list[dict[str, str]]) -> list[dict[str, str]]:
     if not rows:
         return rows
@@ -224,10 +232,10 @@ def run(input_csv: Path, data_dir: Path, logs_dir: Path, excel_path: Path) -> di
     logger = configure_logger(log_path)
 
     if not input_csv.exists():
-        logger.error("Arquivo de entrada não encontrado: %s", input_csv)
+        logger.error("Arquivo de entrada não encontrado: %s", portable_path(input_csv))
         raise FileNotFoundError(input_csv)
 
-    logger.info("Iniciando triagem do arquivo %s", input_csv)
+    logger.info("Iniciando triagem do arquivo %s", portable_path(input_csv))
     raw = normalize_columns(read_csv(input_csv))
     quarantine = [row for row in raw if not normalize(row.get("id")) or not normalize(row.get("titulo"))]
     clean = [row for row in raw if normalize(row.get("id")) and normalize(row.get("titulo"))]
@@ -255,7 +263,7 @@ def run(input_csv: Path, data_dir: Path, logs_dir: Path, excel_path: Path) -> di
     status_counts = Counter(row["status_triagem"] for row in clean)
     summary = {
         "executado_em": datetime.now().isoformat(timespec="seconds"),
-        "arquivo_entrada": str(input_csv),
+        "arquivo_entrada": portable_path(input_csv),
         "total_lidos": len(raw),
         "total_processados": len(clean),
         "total_quarentena": len(quarantine),
@@ -263,9 +271,9 @@ def run(input_csv: Path, data_dir: Path, logs_dir: Path, excel_path: Path) -> di
         "por_prioridade": dict(priority_counts),
         "por_status_triagem": dict(status_counts),
         "arquivos": {
-            "tratado": str(treated_path),
-            "quarentena": str(quarantine_path),
-            "excel": str(excel_path),
+            "tratado": portable_path(treated_path),
+            "quarentena": portable_path(quarantine_path),
+            "excel": portable_path(excel_path),
         },
     }
     (logs_dir / "resumo.json").write_text(
@@ -284,7 +292,7 @@ def run(input_csv: Path, data_dir: Path, logs_dir: Path, excel_path: Path) -> di
     build_excel(excel_headers, excel_rows, excel_summary, excel_path)
 
     logger.info("Triagem concluída: %d processados, %d em quarentena", len(clean), len(quarantine))
-    logger.info("Saídas geradas em %s", data_dir)
+    logger.info("Saídas geradas em %s", portable_path(data_dir))
     return summary
 
 
@@ -294,7 +302,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--input", type=Path, default=base / "data" / "raw_chamados.csv")
     parser.add_argument("--data-dir", type=Path, default=base / "data")
     parser.add_argument("--logs-dir", type=Path, default=base / "logs")
-    parser.add_argument("--excel", type=Path, default=base / "portfolio_triagem_chamados.xlsx")
+    parser.add_argument("--excel", type=Path, default=base / "triagem_chamados.xlsx")
     return parser.parse_args()
 
 

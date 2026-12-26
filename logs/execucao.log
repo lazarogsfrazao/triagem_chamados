@@ -1,6 +1,0 @@
-2026-12-25 19:51:02,125 | INFO | Iniciando triagem do arquivo C:\Users\lazar\.copilot\chats\846a1367-eb91-43be-9ae9-f6aa9113b29f\data\raw_chamados.csv
-2026-12-25 19:51:02,147 | INFO | Triagem concluída: 6 processados, 1 em quarentena
-2026-12-25 19:51:02,147 | INFO | Saídas geradas em C:\Users\lazar\.copilot\chats\846a1367-eb91-43be-9ae9-f6aa9113b29f\data
-2026-12-25 19:51:16,946 | INFO | Iniciando triagem do arquivo C:\Users\lazar\.copilot\chats\846a1367-eb91-43be-9ae9-f6aa9113b29f\data\raw_chamados.csv
-2026-12-25 19:51:16,958 | INFO | Triagem concluída: 6 processados, 1 em quarentena
-2026-12-25 19:51:16,958 | INFO | Saídas geradas em C:\Users\lazar\.copilot\chats\846a1367-eb91-43be-9ae9-f6aa9113b29f\data

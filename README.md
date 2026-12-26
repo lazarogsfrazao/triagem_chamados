@@ -11,7 +11,7 @@ Projeto de portfólio para padronizar, categorizar e exportar chamados técnicos
 - `logs/execucao.log`: histórico da automação.
 - `scripts/rodar_triagem.ps1`: execução no Windows.
 - `triagem.py`: processamento em Python.
-- `portfolio_triagem_chamados.xlsx`: relatório gerado em Excel.
+- `triagem_chamados.xlsx`: relatório gerado em Excel.
 
 ## Requisitos
 
@@ -38,7 +38,7 @@ py triagem.py
 Parâmetros opcionais:
 
 ```powershell
-py triagem.py --input .\data\raw_chamados.csv --data-dir .\data --logs-dir .\logs --excel .\portfolio_triagem_chamados.xlsx
+py triagem.py --input .\data\raw_chamados.csv --data-dir .\data --logs-dir .\logs --excel .\triagem_chamados.xlsx
 ```
 
 ## Regras de triagem
