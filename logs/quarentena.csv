@@ -1,2 +1,2 @@
-﻿id,titulo,descricao,categoria,prioridade,status,responsavel,abertura,fechamento,status_triagem
-,Falha sem identificação,Chamado criado sem número,,Média,Novo,,2026-12-24 18:00:00,,
+﻿id,titulo,descricao,categoria,prioridade,status,responsavel,abertura,fechamento,motivo_quarentena
+,Falha sem identificação,Chamado criado sem número,,Média,Novo,,2026-12-24 18:00:00,,id ausente

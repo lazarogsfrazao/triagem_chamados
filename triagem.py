@@ -237,8 +237,25 @@ def run(input_csv: Path, data_dir: Path, logs_dir: Path, excel_path: Path) -> di
 
     logger.info("Iniciando triagem do arquivo %s", portable_path(input_csv))
     raw = normalize_columns(read_csv(input_csv))
-    quarantine = [row for row in raw if not normalize(row.get("id")) or not normalize(row.get("titulo"))]
-    clean = [row for row in raw if normalize(row.get("id")) and normalize(row.get("titulo"))]
+    quarantine_headers = list(raw[0].keys()) if raw else ["id", "titulo", "descricao"]
+    quarantine_headers = [header for header in quarantine_headers if header != "motivo_quarentena"]
+    quarantine_headers.append("motivo_quarentena")
+
+    clean = []
+    quarantine = []
+    for row in raw:
+        missing_fields = []
+        if not normalize(row.get("id")):
+            missing_fields.append("id ausente")
+        if not normalize(row.get("titulo")):
+            missing_fields.append("titulo ausente")
+
+        if missing_fields:
+            quarantine_row = dict(row)
+            quarantine_row["motivo_quarentena"] = "; ".join(missing_fields)
+            quarantine.append(quarantine_row)
+        else:
+            clean.append(row)
 
     for row in clean:
         for column in ("id", "titulo", "descricao", "categoria", "prioridade", "status", "responsavel", "abertura", "fechamento"):
@@ -254,7 +271,7 @@ def run(input_csv: Path, data_dir: Path, logs_dir: Path, excel_path: Path) -> di
     treated_path = data_dir / "tratado.csv"
     write_csv(treated_path, output_columns, clean)
 
-    quarantine_headers = list(raw[0].keys()) if raw else ["id", "titulo", "descricao"]
+    quarantine_headers = list(dict.fromkeys(quarantine_headers))
     quarantine_path = logs_dir / "quarentena.csv"
     write_csv(quarantine_path, quarantine_headers, quarantine)
 

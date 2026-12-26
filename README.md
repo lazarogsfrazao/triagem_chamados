@@ -1,17 +1,22 @@
 # Triagem de Chamados
 
-Projeto de portfólio para padronizar, categorizar e exportar chamados técnicos.
+Este projeto transforma planilhas manuais de chamados técnicos em dados padronizados, classificados e auditáveis, reduzindo erros e agilizando a priorização do atendimento.
 
-## Estrutura
+## Arquitetura
 
-- `data/raw_chamados.csv`: entrada bruta.
-- `data/tratado.csv`: saída processada.
-- `logs/quarentena.csv`: registros inválidos.
-- `logs/resumo.json`: indicadores da execução.
-- `logs/execucao.log`: histórico da automação.
-- `scripts/rodar_triagem.ps1`: execução no Windows.
-- `triagem.py`: processamento em Python.
-- `triagem_chamados.xlsx`: relatório gerado em Excel.
+```text
+data/raw_chamados.csv
+        |
+        v
+triagem.py
+        |
+        +--> data/tratado.csv
+        +--> logs/quarentena.csv
+        +--> logs/resumo.json
+        +--> triagem_chamados.xlsx
+```
+
+O projeto usa apenas a biblioteca padrão do Python. O código separa chamados válidos, envia registros incompletos para quarentena e gera dados tabulares e um relatório em Excel.
 
 ## Requisitos
 
@@ -32,7 +37,7 @@ O script usa apenas a biblioteca padrão do Python e gera todos os artefatos.
 ## Execução direta
 
 ```powershell
-py triagem.py
+python .\triagem.py
 ```
 
 Parâmetros opcionais:

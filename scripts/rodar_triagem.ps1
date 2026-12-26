@@ -12,7 +12,9 @@ if (-not $python) {
 }
 
 $venvPython = Join-Path $projectRoot ".venv\Scripts\python.exe"
-if ($python.Name -eq "py") {
+if (Test-Path $venvPython) {
+    $pythonExecutable = $venvPython
+} elseif ($python.Name -eq "py") {
     $pythonExecutable = "py"
 } else {
     $pythonExecutable = $python.Source
