@@ -20,7 +20,6 @@ O projeto usa apenas a biblioteca padrão do Python. O código separa chamados v
 
 ## Requisitos
 
-- Windows 11
 - Python 3.10 ou superior
 - PowerShell
 
